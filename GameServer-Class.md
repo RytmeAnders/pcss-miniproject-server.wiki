@@ -7,8 +7,8 @@ The GameServer class holds most of the interaction in the game. It starts by cre
 
 
 ### Gameplay
-- The game works sequentially, so the first player is guessing the number for the second player and so on. So after the server asks a client for a guess, this guess is stored as an int and compared to the secretNumber field of the next player (if (nextNode.Value.secretNumber == guess)).
-- If it is equal, server returns "It's a hit!" and disconnects the next player, so they are out of the game.
-- If not equal, server returns that the number is either lower or higher than the guess.
+- During the gameplay each client takes turn of choosing the target (the next or previous player) and guesses their number from 0 to 9. After the server asks a client to choose a target, it evaluates if the client chose previous or the next player and according to that it calls a function which allows to guess a number of that player or to change current players secret number (the number for the other players to guess). This guess is stored as an int and compared to the secretNumber field of the next player (if (nextNode.Value.secretNumber == guess)).
+- If guess is equal to chosen players number, server returns "It's a hit!" and disconnects the next player, so they are out of the game. If not equal, server returns that the number is either lower or higher than the guess.
+- If the player chooses to change his/hers secret number by typing in 1000, the player can type in the new secret number and they skip the turn to guess. This option is available only once per game.
 - Then the turn passes to the next node (next player) in the list
-- Game goes on as long as there is more than 1 player in the game
+- Game goes on as long as there is more than 1 player in the game, thus when only one player is left, that player wins.
