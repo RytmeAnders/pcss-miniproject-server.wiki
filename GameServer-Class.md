@@ -1,8 +1,9 @@
 ### Setup
-The GameServer class holds most of the interaction going on in the game. It starts by creating a thread for each Socket, and within each thread it listens for a client/connection.
+The GameServer class holds most of the interaction in the game. It starts by creating a thread for each Socket, and within each thread it listens for a client/connection.
 - When a Socket is connected a Player object is initialized and put in the respective thread.
 - Each Player object is in turn put into "LinkedList<Player> players". This way, each individual player and their unique streamwriter/reader can be accessed by referencing a node in the list ("activePlayerNode.Value.streamWriter.WriteLine" for the active player).
 - nextNode is created to represent the next node in the list in relation to the active user. If the next node is null (if the list has ended), then nextNode = the first node (player 3 guesses player 1's number)
+- If there are less than 3 clients connected, "continue;" will skip the game code. When exactly 3 clients are connected, the game begins.
 
 
 ### Gameplay
@@ -10,3 +11,4 @@ The GameServer class holds most of the interaction going on in the game. It star
 - If it is equal, server returns "It's a hit!" and disconnects the next player, so they are out of the game.
 - If not equal, server returns that the number is either lower or higher than the guess.
 - Then the turn passes to the next node (next player) in the list
+- Game goes on as long as there is more than 1 player in the game
