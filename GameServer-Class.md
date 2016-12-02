@@ -1,0 +1,1 @@
+The GameServer class holds most of the interaction going on in the game. It starts by creating a thread for each Socket, and within each thread it listens for a client/connection. When a Socket is connected a Player object is initialized and put in the respective thread.
