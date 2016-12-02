@@ -1,1 +1,12 @@
-The GameServer class holds most of the interaction going on in the game. It starts by creating a thread for each Socket, and within each thread it listens for a client/connection. When a Socket is connected a Player object is initialized and put in the respective thread.
+### Setup
+The GameServer class holds most of the interaction going on in the game. It starts by creating a thread for each Socket, and within each thread it listens for a client/connection.
+- When a Socket is connected a Player object is initialized and put in the respective thread.
+- Each Player object is in turn put into "LinkedList<Player> players". This way, each individual player and their unique streamwriter/reader can be accessed by referencing a node in the list ("activePlayerNode.Value.streamWriter.WriteLine" for the active player).
+- nextNode is created to represent the next node in the list in relation to the active user. If the next node is null (if the list has ended), then nextNode = the first node (player 3 guesses player 1's number)
+
+
+### Gameplay
+- The game works sequentially, so the first player is guessing the number for the second player and so on. So after the server asks a client for a guess, this guess is stored as an int and compared to the secretNumber field of the next player (if (nextNode.Value.secretNumber == guess)).
+- If it is equal, server returns "It's a hit!" and disconnects the next player, so they are out of the game.
+- If not equal, server returns that the number is either lower or higher than the guess.
+- Then the turn passes to the next node (next player) in the list
