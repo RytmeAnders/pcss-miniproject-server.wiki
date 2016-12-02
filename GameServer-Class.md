@@ -2,7 +2,7 @@
 The GameServer class holds most of the interaction in the game. It starts by creating a thread for each Socket, and within each thread it listens for a client/connection.
 - When a Socket is connected a Player object is initialized and put in the respective thread.
 - Each Player object is in turn put into "LinkedList<Player> players". This way, each individual player and their unique streamwriter/reader can be accessed by referencing a node in the list ("activePlayerNode.Value.streamWriter.WriteLine" for the active player).
-- nextNode is created to represent the next node in the list in relation to the active user. If the next node is null (if the list has ended), then nextNode = the first node (player 3 guesses player 1's number)
+- nextNode and prevNode are created to represent the next and previous node in the list in relation to the active user. If the next node is null (if the list has ended), then nextNode = the first node (player 3 guesses player 1's number) and if the previous node is null, then prevNode = the last node (player 1 guesses player 3's number).
 - If there are less than 3 clients connected, "continue;" will skip the game code. When exactly 3 clients are connected, the game begins.
 
 
